@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
-import { featuredIn } from "@/data/clinic";
+import { featuredIn as fallbackFeatured } from "@/data/clinic";
+import { useData } from "@/hooks/useData";
 
 const container = {
   hidden: {},
@@ -14,6 +15,11 @@ const item = {
 };
 
 export default function FeaturedIn() {
+  const featuredIn = useData("/api/featured-in", fallbackFeatured);
+  const visible = featuredIn
+    .filter(Boolean)
+    .filter((f) => f && f.name);
+
   return (
     <section className="bg-gray-50 py-14">
       <div className="mx-auto max-w-6xl px-4 text-center">
@@ -32,7 +38,7 @@ export default function FeaturedIn() {
           viewport={{ once: true }}
           className="flex flex-wrap items-center justify-center gap-6"
         >
-          {featuredIn.map((f) => (
+          {visible.map((f) => (
             <motion.div
               key={f.name}
               variants={item}

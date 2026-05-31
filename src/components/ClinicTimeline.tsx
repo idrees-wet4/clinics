@@ -1,9 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { clinicTimeline } from "@/data/clinic";
+import { clinicTimeline as fallbackTimeline } from "@/data/clinic";
+import { useData } from "@/hooks/useData";
 
 export default function ClinicTimeline() {
+  const clinicTimeline = useData("/api/timeline", fallbackTimeline);
+  const visible = clinicTimeline
+    .filter(Boolean)
+    .filter((e) => e && e.year)
+    .sort((a, b) => ((a as unknown as { order?: number }).order ?? 999) - ((b as unknown as { order?: number }).order ?? 999));
+
   return (
     <section className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-5xl px-4 text-center">
@@ -35,7 +42,7 @@ export default function ClinicTimeline() {
         <div className="relative">
           <div className="absolute right-1/2 top-0 h-full w-0.5 -translate-x-1/2 bg-primary-light md:block hidden" />
           <div className="flex flex-col gap-10">
-            {clinicTimeline.map((event, i) => (
+            {visible.map((event, i) => (
               <motion.div
                 key={event.year}
                 initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}

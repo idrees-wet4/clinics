@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { clinicInfo } from "@/data/clinic";
 
 const baseUrl = "https://www.smiledentalclinic.jo";
 
@@ -67,21 +68,22 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cleanPhone = clinicInfo.phoneFormatted.replace(/\s+/g, "");
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "MedicalClinic",
         "@id": `${baseUrl}/#clinic`,
-        name: "عيادة سما للاسنان",
+        name: clinicInfo.name,
         description: "عيادة متخصصة في طب وتجميل الأسنان في عمان - الأردن. تأسست عام 2008.",
         url: baseUrl,
-        telephone: "+962790000000",
-        email: "info@smadental.jo",
+        telephone: cleanPhone,
+        email: clinicInfo.email,
         image: `${baseUrl}/og-image.jpg`,
         address: {
           "@type": "PostalAddress",
-          streetAddress: "عبدون - شارع وصفي التل",
+          streetAddress: clinicInfo.address,
           addressLocality: "عمان",
           addressRegion: "عمان",
           addressCountry: "JO",
@@ -116,14 +118,14 @@ export default function RootLayout({
       {
         "@type": "Dentist",
         "@id": `${baseUrl}/#dentist`,
-        name: "عيادة سما للاسنان",
+        name: clinicInfo.name,
         url: baseUrl,
         image: `${baseUrl}/og-image.jpg`,
-        telephone: "+962790000000",
-        email: "info@smadental.jo",
+        telephone: cleanPhone,
+        email: clinicInfo.email,
         address: {
           "@type": "PostalAddress",
-          streetAddress: "عبدون",
+          streetAddress: clinicInfo.addressShort,
           addressLocality: "عمان",
           addressCountry: "JO",
         },
@@ -202,7 +204,7 @@ export default function RootLayout({
     <html lang="ar" dir="rtl">
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="manifest" href="/manifest" />
+        <link rel="manifest" href="/manifest.webmanifest" />
         <meta name="theme-color" content="#0ea5e9" />
         <meta name="format-detection" content="telephone=no" />
         <script
@@ -210,7 +212,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-cairo antialiased">{children}</body>
+      <body className="font-cairo antialiased" suppressHydrationWarning>{children}</body>
     </html>
   );
 }

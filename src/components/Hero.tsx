@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
-import { clinicInfo } from "@/data/clinic";
+import { clinicInfo as fallbackClinicInfo } from "@/data/clinic";
+import { useData } from "@/hooks/useData";
 
 const stats = [
   { value: "+5000", label: "مريض" },
@@ -11,6 +12,7 @@ const stats = [
 ];
 
 export default function Hero() {
+  const clinicInfo = useData("/api/settings", fallbackClinicInfo);
   return (
     <section
       id="hero"

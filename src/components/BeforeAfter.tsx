@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
-import { beforeAfterData } from "@/data/clinic";
+import { beforeAfterData as fallbackBeforeAfter } from "@/data/clinic";
+import { useData } from "@/hooks/useData";
 
 const container = {
   hidden: {},
@@ -14,6 +15,12 @@ const cardItem = {
 };
 
 export default function BeforeAfter() {
+  const beforeAfterData = useData("/api/before-after", fallbackBeforeAfter);
+  const visible = beforeAfterData
+    .filter(Boolean)
+    .filter((item) => item && item.title)
+    .sort((a, b) => ((a as unknown as { order?: number }).order ?? 999) - ((b as unknown as { order?: number }).order ?? 999));
+
   return (
     <section id="gallery" className="bg-sky-50 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 text-center">
@@ -47,9 +54,9 @@ export default function BeforeAfter() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
         >
-          {beforeAfterData.map((item) => (
+          {visible.map((item) => (
             <motion.div
               key={item.id}
               variants={cardItem}

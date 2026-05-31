@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
-import { services } from "@/data/services";
+import { services as fallbackServices } from "@/data/services";
+import { useData } from "@/hooks/useData";
 
 const container = {
   hidden: {},
@@ -15,6 +16,12 @@ const item = {
 };
 
 export default function Services() {
+  const services = useData("/api/services", fallbackServices);
+  const visible = services
+    .filter(Boolean)
+    .filter((s) => s && s.title)
+    .sort((a, b) => ((a as unknown as { order?: number }).order ?? 999) - ((b as unknown as { order?: number }).order ?? 999));
+
   return (
     <section id="services" className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 text-center">
@@ -48,9 +55,9 @@ export default function Services() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
         >
-          {services.map((s) => (
+          {visible.map((s) => (
             <motion.div
               key={s.id}
               variants={item}

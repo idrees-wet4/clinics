@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
-import { whyChooseUs } from "@/data/clinic";
+import { whyChooseUs as fallbackWhyChooseUs } from "@/data/clinic";
+import { useData } from "@/hooks/useData";
 
 const container = {
   hidden: {},
@@ -14,6 +15,11 @@ const item = {
 };
 
 export default function WhyChooseUs() {
+  const whyChooseUs = useData("/api/why-choose-us", fallbackWhyChooseUs);
+  const visible = whyChooseUs
+    .filter(Boolean)
+    .filter((w) => w && w.title);
+
   return (
     <section className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 text-center">
@@ -47,9 +53,9 @@ export default function WhyChooseUs() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
         >
-          {whyChooseUs.map((w) => (
+          {visible.map((w) => (
             <motion.div
               key={w.title}
               variants={item}

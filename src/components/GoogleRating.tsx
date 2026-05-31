@@ -2,9 +2,11 @@
 
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
-import { clinicInfo } from "@/data/clinic";
+import { clinicInfo as fallbackClinicInfo } from "@/data/clinic";
+import { useData } from "@/hooks/useData";
 
 export default function GoogleRating() {
+  const clinicInfo = useData("/api/settings", fallbackClinicInfo);
   return (
     <section className="bg-white py-16">
       <div className="mx-auto max-w-4xl px-4">

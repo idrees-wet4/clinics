@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
-import { testimonials } from "@/data/testimonials";
+import { testimonials as fallbackTestimonials } from "@/data/testimonials";
+import { useData } from "@/hooks/useData";
 
 const container = {
   hidden: {},
@@ -15,6 +16,11 @@ const item = {
 };
 
 export default function Testimonials() {
+  const testimonials = useData("/api/testimonials", fallbackTestimonials);
+  const visible = testimonials
+    .filter(Boolean)
+    .filter((t) => t && t.name);
+
   return (
     <section id="testimonials" className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 text-center">
@@ -48,9 +54,9 @@ export default function Testimonials() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
         >
-          {testimonials.map((t) => (
+          {visible.map((t) => (
             <motion.div
               key={t.id}
               variants={item}

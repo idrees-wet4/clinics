@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
-import { insuranceProviders } from "@/data/clinic";
+import { insuranceProviders as fallbackInsurance } from "@/data/clinic";
+import { useData } from "@/hooks/useData";
 
 const container = {
   hidden: {},
@@ -14,6 +15,11 @@ const item = {
 };
 
 export default function InsuranceSection() {
+  const insuranceProviders = useData("/api/insurance", fallbackInsurance);
+  const visible = insuranceProviders
+    .filter(Boolean)
+    .filter((ins) => ins && ins.name);
+
   return (
     <section className="bg-sky-50 py-16">
       <div className="mx-auto max-w-7xl px-4 text-center">
@@ -49,7 +55,7 @@ export default function InsuranceSection() {
           viewport={{ once: true }}
           className="flex flex-wrap items-center justify-center gap-4"
         >
-          {insuranceProviders.map((ins) => (
+          {visible.map((ins) => (
             <motion.div
               key={ins.id}
               variants={item}

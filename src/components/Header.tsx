@@ -7,10 +7,8 @@ import Icon from "@/components/Icon";
 const navLinks = [
   { href: "#hero", label: "الرئيسية" },
   { href: "#services", label: "خدماتنا" },
-  { href: "#gallery", label: "قبل وبعد" },
   { href: "#doctors", label: "الأطباء" },
-  { href: "#faq", label: "الأسئلة" },
-  { href: "#blog", label: "المقالات" },
+  { href: "#faq", label: "الأسئلة الشائعة" },
   { href: "#appointment", label: "احجز موعد" },
 ];
 

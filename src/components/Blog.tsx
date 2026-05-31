@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
-import { blogPosts } from "@/data/blog";
+import { blogPosts as fallbackPosts } from "@/data/blog";
+import { useData } from "@/hooks/useData";
 
 const container = {
   hidden: {},
@@ -15,6 +16,16 @@ const item = {
 };
 
 export default function Blog() {
+  const blogPosts = useData("/api/blog", fallbackPosts);
+  const visiblePosts = blogPosts
+    .filter(Boolean)
+    .filter((post) => post && post.title)
+    .sort((a, b) => {
+      const aDate = a.date ?? "";
+      const bDate = b.date ?? "";
+      return bDate.localeCompare(aDate);
+    });
+
   return (
     <section id="blog" className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 text-center">
@@ -48,9 +59,9 @@ export default function Blog() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
         >
-          {blogPosts.map((post) => (
+          {visiblePosts.map((post) => (
             <motion.div
               key={post.id}
               variants={item}

@@ -3,9 +3,15 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Icon from "@/components/Icon";
-import { faqs } from "@/data/faqs";
+import { faqs as fallbackFaqs } from "@/data/faqs";
+import { useData } from "@/hooks/useData";
 
 export default function FAQ() {
+  const faqs = useData("/api/faqs", fallbackFaqs);
+  const visible = faqs
+    .filter(Boolean)
+    .filter((f) => f && f.question)
+    .sort((a, b) => ((a as unknown as { order?: number }).order ?? 999) - ((b as unknown as { order?: number }).order ?? 999));
   const [openId, setOpenId] = useState<number | null>(null);
 
   return (
@@ -42,7 +48,7 @@ export default function FAQ() {
           viewport={{ once: true }}
           className="text-right"
         >
-          {faqs.map((faq) => (
+          {visible.map((faq) => (
             <div key={faq.id} className="mb-3 overflow-hidden rounded-2xl border border-gray-200 bg-white">
               <button
                 onClick={() => setOpenId(openId === faq.id ? null : faq.id)}

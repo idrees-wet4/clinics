@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
-import { doctors } from "@/data/doctors";
+import { doctors as fallbackDoctors } from "@/data/doctors";
+import { useData } from "@/hooks/useData";
 
 const container = {
   hidden: {},
@@ -15,6 +16,11 @@ const item = {
 };
 
 export default function Doctors() {
+  const doctors = useData("/api/doctors", fallbackDoctors);
+  const visible = doctors
+    .filter(Boolean)
+    .filter((d) => d && d.name);
+
   return (
     <section id="doctors" className="bg-sky-50 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 text-center">
@@ -48,9 +54,9 @@ export default function Doctors() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="grid gap-8 md:grid-cols-2 lg:grid-cols-4"
+          className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4"
         >
-          {doctors.map((d) => (
+          {visible.map((d) => (
             <motion.div
               key={d.id}
               variants={item}

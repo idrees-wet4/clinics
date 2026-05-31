@@ -128,10 +128,12 @@ export default function Appointment() {
             >
               <div className="grid gap-6 md:grid-cols-2">
                 <div className="text-right">
-                  <label className="mb-2 block text-sm font-bold text-gray-700">
+                  <label htmlFor="fullname" className="mb-2 block text-sm font-bold text-gray-700">
                     الاسم الكامل <span className="text-red-500">*</span>
                   </label>
                   <input
+                    id="fullname"
+                    name="fullname"
                     required
                     value={form.name}
                     onChange={(e) => update("name", e.target.value)}
@@ -140,10 +142,12 @@ export default function Appointment() {
                   />
                 </div>
                 <div className="text-right">
-                  <label className="mb-2 block text-sm font-bold text-gray-700">
+                  <label htmlFor="phone" className="mb-2 block text-sm font-bold text-gray-700">
                     رقم الجوال <span className="text-red-500">*</span>
                   </label>
                   <input
+                    id="phone"
+                    name="phone"
                     required
                     type="tel"
                     value={form.phone}
@@ -155,8 +159,10 @@ export default function Appointment() {
                   />
                 </div>
                 <div className="text-right">
-                  <label className="mb-2 block text-sm font-bold text-gray-700">الخدمة المطلوبة</label>
+                  <label htmlFor="service" className="mb-2 block text-sm font-bold text-gray-700">الخدمة المطلوبة</label>
                   <select
+                    id="service"
+                    name="service"
                     value={form.service}
                     onChange={(e) => update("service", e.target.value)}
                     className={inputClass}
@@ -170,10 +176,12 @@ export default function Appointment() {
                   </select>
                 </div>
                 <div className="text-right">
-                  <label className="mb-2 block text-sm font-bold text-gray-700">
+                  <label htmlFor="date" className="mb-2 block text-sm font-bold text-gray-700">
                     التاريخ المفضل <span className="text-red-500">*</span>
                   </label>
                   <input
+                    id="date"
+                    name="date"
                     type="date"
                     required
                     value={form.date}
@@ -182,8 +190,10 @@ export default function Appointment() {
                   />
                 </div>
                 <div className="text-right">
-                  <label className="mb-2 block text-sm font-bold text-gray-700">الوقت المفضل</label>
+                  <label htmlFor="time" className="mb-2 block text-sm font-bold text-gray-700">الوقت المفضل</label>
                   <select
+                    id="time"
+                    name="time"
                     value={form.time}
                     onChange={(e) => update("time", e.target.value)}
                     className={inputClass}
@@ -198,8 +208,10 @@ export default function Appointment() {
                 </div>
               </div>
               <div className="mt-6 text-right">
-                <label className="mb-2 block text-sm font-bold text-gray-700">ملاحظات (اختياري)</label>
+                <label htmlFor="message" className="mb-2 block text-sm font-bold text-gray-700">ملاحظات (اختياري)</label>
                 <textarea
+                  id="message"
+                  name="message"
                   rows={3}
                   value={form.message}
                   onChange={(e) => update("message", e.target.value)}

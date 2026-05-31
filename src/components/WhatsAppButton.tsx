@@ -2,11 +2,12 @@
 
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
+import { clinicInfo } from "@/data/clinic";
 
 export default function WhatsAppButton() {
   return (
     <motion.a
-      href="https://wa.me/962790000000"
+      href={`https://wa.me/${clinicInfo.whatsapp}`}
       target="_blank"
       rel="noopener noreferrer"
       initial={{ scale: 0 }}
@@ -19,3 +20,4 @@ export default function WhatsAppButton() {
     </motion.a>
   );
 }
+
