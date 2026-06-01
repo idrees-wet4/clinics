@@ -68,7 +68,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true, message: 'تم استلام طلب حجزك بنجاح' })
   } catch (err) {
     // Log error for debugging in dev server
-    // eslint-disable-next-line no-console
     console.error('Appointment POST error:', err)
     return NextResponse.json({ error: 'خطأ في الخادم' }, { status: 500 })
   }

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
+import Image from "next/image";
 import { doctors as fallbackDoctors } from "@/data/doctors";
 import { useData } from "@/hooks/useData";
 
@@ -63,8 +64,18 @@ export default function Doctors() {
               whileHover={{ y: -5 }}
               className="rounded-2xl bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-xl"
             >
-              <div className="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-primary-light to-sky-100 shadow-inner">
-                <Icon name={d.icon} size={36} className="text-primary" />
+              <div className="relative mx-auto mb-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary-light to-sky-100 shadow-inner">
+                {d.image ? (
+                  <Image
+                    src={d.image}
+                    alt={d.name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width:768px) 100vw, 50vw"
+                  />
+                ) : (
+                  <Icon name={d.icon} size={36} className="text-primary" />
+                )}
               </div>
               <h3 className="mb-1 text-lg font-bold text-gray-900">{d.name}</h3>
               <p className="mb-1 text-sm font-medium text-primary">{d.title}</p>
@@ -89,3 +100,4 @@ export default function Doctors() {
     </section>
   );
 }
+

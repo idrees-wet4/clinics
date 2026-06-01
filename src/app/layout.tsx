@@ -48,12 +48,21 @@ export const metadata: Metadata = {
     locale: "ar_AR",
     siteName: "عيادة سما للاسنان",
     url: baseUrl,
+    images: [
+      {
+        url: "/og-image.webp",
+        width: 1200,
+        height: 630,
+        alt: "عيادة سما للاسنان",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "عيادة سما للاسنان",
     description:
       "أفضل عيادة اسنان في عمان - زراعة، تقويم، تبييض، تجميل الأسنان",
+    images: ["/og-image.webp"],
   },
   alternates: {
     canonical: baseUrl,
@@ -80,7 +89,7 @@ export default function RootLayout({
         url: baseUrl,
         telephone: cleanPhone,
         email: clinicInfo.email,
-        image: `${baseUrl}/og-image.jpg`,
+        image: `${baseUrl}/og-image.webp`,
         address: {
           "@type": "PostalAddress",
           streetAddress: clinicInfo.address,
@@ -120,7 +129,7 @@ export default function RootLayout({
         "@id": `${baseUrl}/#dentist`,
         name: clinicInfo.name,
         url: baseUrl,
-        image: `${baseUrl}/og-image.jpg`,
+        image: `${baseUrl}/og-image.webp`,
         telephone: cleanPhone,
         email: clinicInfo.email,
         address: {
@@ -203,7 +212,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl">
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/icon.png" type="image/png" sizes="32x32" />
         <link rel="manifest" href="/manifest.webmanifest" />
         <meta name="theme-color" content="#0ea5e9" />
         <meta name="format-detection" content="telephone=no" />
@@ -216,3 +225,4 @@ export default function RootLayout({
     </html>
   );
 }
+

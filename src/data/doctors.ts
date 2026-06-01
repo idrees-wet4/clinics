@@ -4,6 +4,7 @@ export interface Doctor {
   title: string;
   bio: string;
   icon: string;
+  image?: string;
   experience: string;
   specialties: string[];
 }
@@ -11,10 +12,11 @@ export interface Doctor {
 export const doctors: Doctor[] = [
   {
     id: 1,
-    name: "د. أحمد العبادي",
+    name: "د. عمر العبادي",
     title: "استشاري جراحة الفم والفكين",
     bio: "أخصائي جراحة فم وفكين بخبرة تزيد عن 18 عاماً. حاصل على البورد الأردني في جراحة الفم والوجه والفكين. أجرى أكثر من 2000 عملية زراعة أسنان ناجحة.",
     icon: "Stethoscope",
+    image: "/images/doctor-omar.webp",
     experience: "18 سنة",
     specialties: ["زراعة الأسنان", "جراحة الفك", "رفع الجيوب الأنفية"],
   },
@@ -46,3 +48,4 @@ export const doctors: Doctor[] = [
     specialties: ["أسنان أطفال", "علاج وقائي", "فلورايد"],
   },
 ];
+

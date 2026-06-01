@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
+import Image from "next/image";
 import { services as fallbackServices } from "@/data/services";
 import { useData } from "@/hooks/useData";
 
@@ -39,7 +40,7 @@ export default function Services() {
           viewport={{ once: true }}
           className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl"
         >
-          نقدم لكم أفضل الخدمات
+          نقدم لكم أفضل الخدمات الطبية
         </motion.h2>
         <motion.p
           initial={{ opacity: 0 }}
@@ -47,7 +48,7 @@ export default function Services() {
           viewport={{ once: true }}
           className="mx-auto mb-12 max-w-2xl text-gray-600"
         >
-          أحدث تقنيات طب الأسنان بأيدي نخبة من الاستشاريين وبأسعار تنافسية
+          رعاية طبية متكاملة بأحدث الأساليب والتقنيات العالمية وعلى أيدي نخبة من الأطباء الاستشاريين
         </motion.p>
 
         <motion.div
@@ -57,27 +58,60 @@ export default function Services() {
           viewport={{ once: true }}
           className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
         >
-          {visible.map((s) => (
-            <motion.div
-              key={s.id}
-              variants={item}
-              whileHover={{ y: -5, transition: { duration: 0.2 } }}
-              className="group relative cursor-pointer rounded-2xl border border-gray-100 bg-white p-8 text-center shadow-sm transition-shadow hover:shadow-xl"
-            >
-              {s.badge && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-bold text-white shadow">
-                  {s.badge}
-                </span>
-              )}
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-light transition-transform group-hover:scale-110">
-                <Icon name={s.icon} size={28} className="text-primary" />
+          {visible.map((s) => {
+            // Defensive Image Fallback & Keyword-based Auto-Mapping
+            let imageSrc = "/images/service-general.webp";
+            if (s.image?.trim()) {
+              imageSrc = s.image;
+            } else {
+              const title = s.title || "";
+              if (title.includes("عام") || title.includes("العام") || title.includes("General")) {
+                imageSrc = "/images/service-general.webp";
+              } else if (title.includes("أطفال") || title.includes("الأطفال") || title.includes("Pediatric")) {
+                imageSrc = "/images/service-pediatric.webp";
+              } else if (title.includes("أسنان") || title.includes("الأسنان") || title.includes("Dental") || title.includes("Dentistry")) {
+                imageSrc = "/images/service-dental.webp";
+              } else if (title.includes("نسائية") || title.includes("توليد") || title.includes("المرأة") || title.includes("Women") || title.includes("النسائية")) {
+                imageSrc = "/images/service-women.webp";
+              } else if (title.includes("طوارئ") || title.includes("الطوارئ") || title.includes("Emergency")) {
+                imageSrc = "/images/service-emergency.webp";
+              }
+            }
+
+            return (
+              <motion.div
+                key={s.id}
+                variants={item}
+                whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                className="group relative cursor-pointer overflow-hidden rounded-2xl border border-gray-100 bg-white text-right shadow-sm transition-shadow hover:shadow-xl"
+              >
+                <div className="relative h-48 w-full overflow-hidden">
+                  <Image
+                    src={imageSrc}
+                    alt={s.title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width:768px) 100vw, 50vw"
+                  />
+                {s.badge && (
+                  <span className="absolute top-4 left-4 rounded-full bg-primary px-3 py-1 text-xs font-bold text-white shadow">
+                    {s.badge}
+                  </span>
+                )}
               </div>
-              <h3 className="mb-3 text-xl font-bold text-gray-900">{s.title}</h3>
-              <p className="leading-relaxed text-gray-600">{s.desc}</p>
+              <div className="p-6">
+                <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary-light text-primary">
+                  <Icon name={s.icon} size={20} />
+                </div>
+                <h3 className="mb-2 text-xl font-bold text-gray-900">{s.title}</h3>
+                <p className="text-sm leading-relaxed text-gray-600">{s.desc}</p>
+              </div>
             </motion.div>
-          ))}
+          )
+        })}
         </motion.div>
       </div>
     </section>
   );
 }
+

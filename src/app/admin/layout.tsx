@@ -4,8 +4,8 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
-  LayoutDashboard, Stethoscope, UserRound, FileText,
-  MessageSquare, HelpCircle, CalendarCheck, Settings,
+  LayoutDashboard, Stethoscope, UserRound,
+  HelpCircle, CalendarCheck, Settings,
   LogOut, Menu, X,
 } from 'lucide-react'
 

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Icon from "@/components/Icon";
+import Image from "next/image";
 import { clinicInfo as fallbackClinicInfo } from "@/data/clinic";
 import { useData } from "@/hooks/useData";
 
@@ -102,10 +103,17 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="mt-10 flex-1 lg:mt-0"
+          className="relative mt-10 flex-1 lg:mt-0"
         >
-          <div className="mx-auto flex h-72 w-72 items-center justify-center rounded-full bg-gradient-to-br from-primary to-sky-300 shadow-2xl shadow-primary/30 md:h-96 md:w-96">
-            <Icon name="Tooth" size={96} className="text-white" />
+          <div className="relative mx-auto h-72 w-72 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-2xl shadow-primary/10 md:h-96 md:w-96 lg:h-[420px] lg:w-[420px]">
+            <Image
+              src="/images/hero-clinic.webp"
+              alt="عيادة سما لطب الأسنان"
+              fill
+              className="object-cover"
+              sizes="(max-width:768px) 100vw, 50vw"
+              priority
+            />
           </div>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
@@ -130,3 +138,4 @@ export default function Hero() {
     </section>
   );
 }
+
